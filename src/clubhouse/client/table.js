@@ -556,6 +556,8 @@ export async function create(parent, T, hooks) {
     else if (sh.safe) { txt = 'SAFETY'; cls = ''; }
     else if (sh.potted.length) { txt = sh.potted.length > 1 ? `${sh.potted.length} BALLS DOWN` : 'POCKETED'; }
     else if (sh.miscue) { txt = 'MISCUE'; cls = 'foul'; }
+    // the shot that ends the game: say who won, not the foul that handed it over (the result card follows once the replay is done)
+    if (S.v?.over && !sh.win && S.v.winners?.length) { const w = S.v.winners.map((k) => hooks.seatName?.(k) || `Seat ${k + 1}`); txt = `${w.join(' & ')} win${w.length > 1 || w[0] === 'You' ? '' : 's'}`; cls = 'gold'; sub = S.v.note || ''; }
     if (txt) showBanner(txt, cls, sub);
     if (sh.foul) hooks.sound?.('foul', 0.6); else if (sh.win) hooks.sound?.('win', 0.8);
   }
